@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TREND — Haute Parfumerie | تريند للعطور الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&family=Cairo:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & ROOT ────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --alabaster: #f8faf9;
+      --charcoal: #121614;
+      --sage: #4a5f54;
+      --sage-light: #6b8277;
+      --sage-faint: rgba(74,95,84,0.08);
+      --line: rgba(18,22,20,0.06);
+      --line-med: rgba(18,22,20,0.12);
+      --line-strong: rgba(18,22,20,0.2);
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+      --font-ar: 'Cairo', sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--white);
+      color: var(--charcoal);
+      font-family: var(--font-en);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    [dir="rtl"] body,
+    [dir="rtl"] { font-family: var(--font-ar); }
+
+    /* ── LANGUAGE TOGGLE MECHANICS ───────────────────────── */
+    .lang-en { display: block; }
+    .lang-ar { display: none; }
+    [dir="rtl"] .lang-en { display: none; }
+    [dir="rtl"] .lang-ar { display: block; }
+    .lang-en-inline { display: inline; }
+    .lang-ar-inline { display: none; }
+    [dir="rtl"] .lang-en-inline { display: none; }
+    [dir="rtl"] .lang-ar-inline { display: inline; }
+
+    /* ── TYPOGRAPHY SCALE ────────────────────────────────裝 */
+    h1, h2, h3, h4 {
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+      letter-spacing: 0;
+    }
+
+    p { font-weight: 300; }
+    [dir="rtl"] p { font-weight: 300; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── UTILITIES ───────────────────────────────────────── */
+    .hairline { border: none; border-top: 1px solid var(--line); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    @media (max-width: 768px) { .container { padding: 0 24px; } }
+
+    /* ── REVEAL ANIMATION ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ══════════════════════════════════════════════════════
+       NAVIGATION
+    ══════════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.5s var(--ease), border-color 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom-color: var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    @media (max-width: 768px) { .nav-inner { padding: 0 24px; } }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      cursor: default;
+    }
+    .nav-logo-primary {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+    [dir="rtl"] .nav-logo-primary { letter-spacing: 0.05em; }
+    .nav-logo-sub {
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--sage);
+      line-height: 1;
+    }
+    [dir="rtl"] .nav-logo-sub { letter-spacing: 0.1em; font-size: 10px; }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      opacity: 0.6;
+      transition: opacity 0.3s var(--ease), color 0.3s var(--ease);
+      position: relative;
+    }
+    [dir="rtl"] .nav-links a { letter-spacing: 0.05em; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 1px;
+      background: var(--sage);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    [dir="rtl"] .nav-links a::after { transform-origin: right; }
+    .nav-links a:hover { opacity: 1; color: var(--sage); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--line-med);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      transition: border-color 0.3s, background 0.3s, color 0.3s;
+    }
+    .lang-toggle:hover {
+      border-color: var(--sage);
+      background: var(--sage-faint);
+      color: var(--sage);
+    }
+    .lang-toggle-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════════════════════
+       HERO SECTION
+    ══════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 100px;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: var(--alabaster);
+      clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    [dir="rtl"] .hero::before {
+      right: auto; left: 0;
+      clip-path: polygon(0% 0%, 92% 0%, 100% 100%, 0% 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      width: 100%;
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 60px; }
+      .hero::before { display: none; }
+    }
+    @media (max-width: 768px) { .hero-inner { padding: 0 24px; } }
+
+    .hero-content {}
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 28px;
+    }
+    [dir="rtl"] .hero-label { letter-spacing: 0.1em; }
+    .hero-label::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+    [dir="rtl"] .hero-label::before { order: 2; }
+
+    .hero-headline {
+      font-size: clamp(38px, 5.5vw, 72px);
+      font-weight: 200;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--charcoal);
+      margin-bottom: 28px;
+    }
+    [dir="rtl"] .hero-headline {
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+    .hero-headline em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--sage);
+    }
+    [dir="rtl"] .hero-headline em { font-style: normal; }
+
+    .hero-desc {
+      font-size: 15px;
+      font-weight: 300;
+      line-8;
+      color: rgba(18,22,20,0.55);
+      max-width: 420px;
+      margin-bottom: 48px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--charcoal);
+      border-radius: 4px;
+      padding: 15px 32px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      background: none;
+      cursor: pointer;
+      transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), gap 0.3s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    [dir="rtl"] .cta-btn { letter-spacing: 0.05em; }
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--charcoal);
+      transform: translateX(-101%);
+      transition: transform 0.5s var(--ease);
+    }
+    [dir="rtl"] .cta-btn::before { transform: translateX(101%); }
+    .cta-btn:hover::before { transform: translateX(0); }
+    .cta-btn:hover { color: var(--white); border-color: var(--charcoal); }
+    .cta-btn span, .cta-arrow { position: relative; z-index: 1; }
+    .cta-arrow {
+      width: 18px; height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+      transition: width 0.3s var(--ease);
+      position: relative;
+    }
+    .cta-arrow::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 5px; height: 5px;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform-origin: center;
+    }
+    [dir="rtl"] .cta-arrow { transform: scaleX(-1); }
+    .cta-btn:hover .cta-arrow { width: 26px; }
+
+    /* Hero Visual (SVG Bottle) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .bottle-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .bottle-wrap svg {
+      width: min(340px, 90vw);
+      height: auto;
+    }
+    .bottle-orbit {
+      position: absolute;
+      inset: -30px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      animation: spin-slow 18s linear infinite;
+    }
+    .bottle-orbit-2 {
+      inset: -60px;
+      border-style: dashed;
+      animation-duration: 28s;
+      animation-direction: reverse;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+    /* ══════════════════════════════════════════════════════
+       SECTION SHARED STYLES
+    ══════════════════════════════════════════════════════ */
+    .section { padding: 120px 0; }
+    .section-alt { background: var(--alabaster); }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    [dir="rtl"] .section-label { letter-spacing: 0.1em; }
+    .section-label::after {
+      content: '';
+      height: 1px;
+      width: 32px;
+      background: var(--sage);
+    }
+    [dir="rtl"] .section-label::after { order: -1; }
+
+    .section-title {
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 200;
+      letter-spacing: -0.025em;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+    [dir="rtl"] .section-title { letter-spacing: 0; font-weight: 300; }
+
+    .section-sub {
+      font-size: 15px;
+      color: rgba(18,22,20,0.5);
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    /* ══════════════════════════════════════════════════════
+       MANIFESTO / PHILOSOPHY
+    ══════════════════════════════════════════════════════ */
+    #manifesto { background: var(--white); }
+
+    .manifesto-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+    @media (max-width: 768px) { .manifesto-header { grid-template-columns: 1fr; gap: 32px; } }
+
+    .manifesto-quote {
+      font-size: clamp(13px, 1.5vw, 16px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.85;
+      color: rgba(18,22,20,0.45);
+      border-left: 2px solid var(--sage);
+      padding-left: 24px;
+      align-self: center;
+    }
+    [dir="rtl"] .manifesto-quote {
+      border-left: none;
+      border-right: 2px solid var(--sage);
+      padding-left: 0;
+      padding-right: 24px;
+      font-style: normal;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) { .pillars-grid { grid-template-columns: 1fr; } }
+
+    .pillar {
+      background: var(--white);
+      padding: 48px 40px;
+      transition: background 0.4s var(--ease);
+    }
+    .pillar:hover { background: var(--alabaster); }
+
+    .pillar-icon {
+      width: 40px; height: 40px;
+      margin-bottom: 28px;
+      color: var(--sage);
+    }
+
+    .pillar-num {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: rgba(18,22,20,0.25);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    [dir="rtl"] .pillar-num { letter-spacing: 0.05em; }
+
+    .pillar-title {
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    [dir="rtl"] .pillar-title { letter-spacing: 0; }
+
+    .pillar-text {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: rgba(18,22,20,0.5);
+    }
+
+    /* ══════════════════════════════════════════════════════
+       SCENT JOURNAL
+    ══════════════════════════════════════════════════════ */
+    #journal { background: var(--alabaster); }
+
+    .journal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line-med);
+      border: 1px solid var(--line-med);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    @media (max-width: 1000px) { .journal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .journal-grid { grid-template-columns: 1fr; } }
+
+    .scent-card {
+      background: var(--white);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: background 0.4s var(--ease);
+      position: relative;
+    }
+    .scent-card:hover { background: #f2f5f3; }
+
+    .scent-bottle-icon {
+      width: 36px;
+      margin-bottom: 32px;
+      color: var(--sage);
+      opacity: 0.7;
+    }
+
+    .scent-family {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+    [dir="rtl"] .scent-family { letter-spacing: 0.08em; }
+
+    .scent-name {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: var(--charcoal);
+    }
+    [dir="rtl"] .scent-name { letter-spacing: 0; }
+
+    .scent-desc {
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: rgba(18,22,20,0.45);
+      flex: 1;
+      margin-bottom: 28px;
+    }
+
+    .scent-explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      border: none;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0;
+      transition: gap 0.3s var(--ease), opacity 0.3s;
+    }
+    [dir="rtl"] .scent-explore { letter-spacing: 0.06em; }
+    .scent-explore:hover { opacity: 0.7; gap: 14px; }
+    .scent-explore-line {
+      width: 20px; height: 1px;
+      background: var(--sage);
+      transition: width 0.3s var(--ease);
+    }
+    .scent-card:hover .scent-explore-line { width: 30px; }
+
+    /* ══════════════════════════════════════════════════════
+       MODAL
+    ══════════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18,22,20,0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 4px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 56px 48px;
+      position: relative;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.5s var(--ease-out);
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    @media (max-width: 600px) { .modal { padding: 40px 28px; } }
+
+    .modal-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      width: 36px; height: 36px;
+      border: 1px solid var(--line-med);
+      border-radius: 4px;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+    [dir="rtl"] .modal-close { right: auto; left: 24px; }
+    .modal-close:hover {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--white);
+    }
+
+    .modal-scent-family {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+    [dir="rtl"] .modal-scent-family { letter-spacing: 0.08em; }
+
+    .modal-title {
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    [dir="rtl"] .modal-title { letter-spacing: 0; }
+
+    .modal-subtitle {
+      font-size: 13px;
+      color: rgba(18,22,20,0.4);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .modal-divider { border-top: 1px solid var(--line); margin: 32px 0; }
+
+    .pyramid-section { margin-bottom: 28px; }
+    .pyramid-section:last-child { margin-bottom: 0; }
+
+    .pyramid-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(18,22,20,0.35);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    [dir="rtl"] .pyramid-label { letter-spacing: 0.08em; }
+    .pyramid-label span { flex: 1; height: 1px; background: var(--line); }
+    [dir="rtl"] .pyramid-label span { order: -1; }
+
+    .pyramid-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .note-tag {
+      font-size: 11px;
+      font-weight: 400;
+      padding: 6px 14px;
+      border: 1px solid var(--line-med);
+      border-radius: 4px;
+      color: var(--charcoal);
+      background: var(--alabaster);
+      letter-spacing: 0.04em;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .note-tag:hover { border-color: var(--sage); background: var(--sage-faint); }
+
+    /* ══════════════════════════════════════════════════════
+       BOUTIQUE / FOOTER
+    ══════════════════════════════════════════════════════ */
+    #boutique {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 100px 0 0;
+    }
+
+    .boutique-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .boutique-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+    .boutique-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    [dir="rtl"] .boutique-label { letter-spacing: 0.08em; }
+    .boutique-label::after { content: ''; height: 1px; width: 28px; background: var(--sage-light); }
+    [dir="rtl"] .boutique-label::after { order: -1; }
+
+    .boutique-headline {
+      font-size: clamp(28px, 3.8vw, 52px);
+      font-weight: 200;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 40px;
+    }
+    [dir="rtl"] .boutique-headline { letter-spacing: 0; font-weight: 300; line-height: 1.25; }
+
+    .address-block {
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+
+    .address-flag {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 12px;
+    }
+    [dir="rtl"] .address-flag { letter-spacing: 0.08em; }
+
+    .address-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .hours-block { margin-top: 32px; }
+    .hours-title {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 16px;
+    }
+    [dir="rtl"] .hours-title { letter-spacing: 0.08em; }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-time { color: rgba(255,255,255,0.85); font-weight: 400; }
+
+    /* Newsletter */
+    .newsletter-wrap { }
+    .newsletter-headline {
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: -0.015em;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 10px;
+    }
+    [dir="rtl"] .newsletter-headline { letter-spacing: 0; }
+    .newsletter-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .newsletter-form:focus-within { border-color: var(--sage-light); }
+
+    .newsletter-input {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--white);
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .newsletter-btn {
+      background: var(--sage);
+      border: none;
+      padding: 14px 24px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white);
+      cursor: pointer;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+    [dir="rtl"] .newsletter-btn { letter-spacing: 0.06em; }
+    .newsletter-btn:hover { background: #3d5047; }
+
+    /* Social */
+    .social-wrap {
+      margin-top: 48px;
+    }
+    .social-label {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 16px;
+    }
+    [dir="rtl"] .social-label { letter-spacing: 0.08em; }
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+    .social-link:hover {
+      border-color: var(--sage-light);
+      color: var(--white);
+      background: rgba(74,95,84,0.2);
+    }
+
+    /* Footer bar */
+    .footer-bar {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.04em;
+    }
+    [dir="rtl"] .footer-copy { letter-spacing: 0; }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a {
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
+    }
+    [dir="rtl"] .footer-legal a { letter-spacing: 0; }
+    .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ══════════════════════════════════════════════════════
+       SCROLLBAR
+    ══════════════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 2px; }
+
+    /* ══════════════════════════════════════════════════════
+       SELECTION
+    ══════════════════════════════════════════════════════ */
+    ::selection { background: rgba(74,95,84,0.15); color: var(--charcoal); }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav" id="navbar" role="banner">
+    <div class="nav-inner">
+      <div class="nav-logo" aria-label="Trend Haute Parfumerie">
+        <span class="nav-logo-primary">
+          <span class="lang-en-inline">TREND / Haute Parfumerie</span>
+          <span class="lang-ar-inline">تريند — للعطور الفاخرة</span>
+        </span>
+        <span class="nav-logo-sub">
+          <span class="lang-en-inline">Est. Cairo — 2024</span>
+          <span class="lang-ar-inline">القاهرة — ٢٠٢٤</span>
+        </span>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#manifesto">
+            <span class="lang-en-inline">Manifesto</span>
+            <span class="lang-ar-inline">الفلسفة</span>
+          </a></li>
+          <li><a href="#journal">
+            <span class="lang-en-inline">Journal</span>
+            <span class="lang-ar-inline">المجلة</span>
+          </a></li>
+          <li><a href="#boutique">
+            <span class="lang-en-inline">Boutique</span>
+            <span class="lang-ar-inline">البوتيك</span>
+          </a></li>
+        </ul>
+      </nav>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+        <span class="lang-toggle-dot"></span>
+        <span class="lang-en-inline">عربي</span>
+        <span class="lang-ar-inline">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-label reveal">
+          <span class="lang-en-inline">Olfactory Artistry — Cairo</span>
+          <span class="lang-ar-inline">فن العطور — القاهرة</span>
+        </div>
+
+        <h1 class="hero-headline h-heading">
+          <span class="lang-en">Scents for<br /><em>Individual</em><br />Expression</span>
+          <span class="lang-ar">عطور تُعبّر<br />عن <em>الهوية</em><br />الفردية</span>
+        </h1>
+
+        <p class="hero-desc reveal reveal-delay-2">
+          <span class="lang-en-inline">A curated house of haute perfumery, born in the heart of Cairo. Each composition is a structured silence — a conversation between skin, molecule, and memory.</span>
+          <span class="lang-ar-inline">بيت عطور راقٍ وُلد في قلب القاهرة. كل تركيبة هي صمت منظّم — حوار بين البشرة والجزيء والذاكرة.</span>
+        </p>
+
+        <div class="reveal reveal-delay-3">
+          <a href="#boutique" class="cta-btn" role="button">
+            <span>
+              <span class="lang-en-inline">Visit the Boutique</span>
+              <span class="lang-ar-inline">زوّر البوتيك</span>
+            </span>
+            <span class="cta-arrow"></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="bottle-wrap">
+          <div class="bottle-orbit"></div>
+          <div class="bottle-orbit bottle-orbit-2"></div>
+          <svg viewBox="0 0 280 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
+            <rect x="118" y="20" width="44" height="8" rx="2" fill="#4a5f54"/>
+            <line x1="118" y1="28" x2="162" y2="28" stroke="#4a5f54" stroke-width="1.5"/>
+            <rect x="124" y="28" width="32" height="56" rx="0" fill="none" stroke="#121614" stroke-width="1.2"/>
+            <rect x="125.6" y="29.6" width="28.8" height="52.8" fill="#f8faf9"/>
+            <path d="M124 84 L90 116 L190 116 L166 84 Z" fill="none" stroke="#121614" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M125.6 84 L91.5 114.5 L188.5 114.5 L165.4 84 Z" fill="#f8faf9"/>
+            <rect x="76" y="116" width="128" height="246" rx="3" fill="none" stroke="#121614" stroke-width="1.2"/>
+            <rect x="77.6" y="117.6" width="124.8" height="242.8" rx="2" fill="#f8faf9"/>
+
+            <rect x="86" y="132" width="10" height="180" rx="2" fill="rgba(74,95,84,0.05)"/>
+            <rect x="184" y="132" width="6" height="180" rx="2" fill="rgba(18,22,20,0.03)"/>
+
+            <line x1="90" y1="190" x2="190" y2="190" stroke="rgba(18,22,20,0.1)" stroke-width="0.8"/>
+            <line x1="90" y1="290" x2="190" y2="290" stroke="rgba(18,22,20,0.1)" stroke-width="0.8"/>
+
+            <rect x="100" y="205" width="80" height="70" rx="1" fill="none" stroke="rgba(18,22,20,0.08)" stroke-width="0.8"/>
+
+            <text x="140" y="248" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="200" font-size="28" fill="rgba(18,22,20,0.18)" letter-spacing="2">T</text>
+
+            <rect x="124" y="36" width="32" height="4" rx="1" fill="#4a5f54" opacity="0.3"/>
+            <line x1="115" y1="20" x2="165" y2="20" stroke="#4a5f54" stroke-width="0.8" opacity="0.5"/>
+
+            <line x1="90" y1="340" x2="190" y2="340" stroke="rgba(18,22,20,0.07)" stroke-width="0.8"/>
+
+            <rect x="80" y="358" width="120" height="4" rx="2" fill="rgba(18,22,20,0.06)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="manifesto" aria-labelledby="manifesto-title">
+    <div class="container">
+      <div class="manifesto-header">
+        <div>
+          <div class="section-label reveal">
+            <span class="lang-en-inline">01 — Philosophy</span>
+            <span class="lang-ar-inline">٠١ — الفلسفة</span>
+          </div>
+          <h2 class="section-title reveal reveal-delay-1" id="manifesto-title">
+            <span class="lang-en">Crafted with<br />Architectural Precision</span>
+            <span class="lang-ar">مُصنَّع بدقة<br />معمارية</span>
+          </h2>
+        </div>
+        <p class="manifesto-quote reveal reveal-delay-2">
+          <span class="lang-en-inline">"We do not create fragrances. We construct sensory architectures — buildings of scent that the wearer inhabits, rather than merely wears."</span>
+          <span class="lang-ar-inline">«نحن لا نصنع العطور. نبني هياكل حسية — منشآت من الرائحة يسكنها حاملها، لا يرتديها فحسب.»</span>
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar reveal">
+          <svg class="pillar-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="4" width="32" height="32" stroke="currentColor" stroke-width="1" rx="1"/>
+            <line x1="4" y1="14" x2="36" y2="14" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="4" y1="26" x2="36" y2="26" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="14" y1="4" x2="14" y2="36" stroke="currentColor" stroke-width="0.8"/>
+          </svg>
+          <div class="pillar-num">
+            <span class="lang-en-inline">Pillar 01</span>
+            <span class="lang-ar-inline">الركيزة ٠١</span>
+          </div>
+          <h3 class="pillar-title">
+            <span class="lang-en">Structural Clarity</span>
+            <span class="lang-ar">الوضوح البنيوي</span>
+          </h3>
+          <p class="pillar-text">
+            <span class="lang-en-inline">Each fragrance is conceived as a three-dimensional object. The accord structure follows principles of architectural tension — form serving purpose, never decoration.</span>
+            <span class="lang-ar-inline">كل عطر يُتصوَّر كجسم ثلاثي الأبعاد. تتبع بنية التناغم مبادئ التوتر المعماري — الشكل في خدمة الغاية، لا الزينة.</span>
+          </p>
+        </div>
+
+        <div class="pillar reveal reveal-delay-1">
+          <svg class="pillar-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1"/>
+            <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="20" y1="6" x2="20" y2="14" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="20" y1="26" x2="20" y2="34" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="6" y1="20" x2="14" y2="20" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="26" y1="20" x2="34" y2="20" stroke="currentColor" stroke-width="0.8"/>
+          </svg>
+          <div class="pillar-num">
+            <span class="lang-en-inline">Pillar 02</span>
+            <span class="lang-ar-inline">الركيزة ٠٢</span>
+          </div>
+          <h3 class="pillar-title">
+            <span class="lang-en">Molecular Purity</span>
+            <span class="lang-ar">النقاء الجزيئي</span>
+          </h3>
+          <p class="pillar-text">
+            <span class="lang-en-inline">We source single-origin raw materials. Vetiver from Haiti. Rose from Taif. Oud from Assam. Purity is not filtered — it is inherent to the source.</span>
+            <span class="lang-ar-inline">نستخدم مواد خام ذات مصدر واحد. فيتيفر من هايتي. ورد من الطائف. عود من أسام. النقاء لا يُصفَّى — بل يكمن في المصدر ذاته.</span>
+          </p>
+        </div>
+
+        <div class="pillar reveal reveal-delay-2">
+          <svg class="pillar-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 6 L20 34" stroke="currentColor" stroke-width="1"/>
+            <path d="M10 10 L20 6 L30 10" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
+            <path d="M8 20 L20 16 L32 20" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
+            <path d="M10 30 L20 26 L30 30" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
+          </svg>
+          <div class="pillar-num">
+            <span class="lang-en-inline">Pillar 03</span>
+            <span class="lang-ar-inline">الركيزة ٠٣</span>
+          </div>
+          <h3 class="pillar-title">
+            <span class="lang-en">Cold Maturation</span>
+            <span class="lang-ar">النضج البارد</span>
+          </h3>
+          <p class="pillar-text">
+            <span class="lang-en-inline">Every formulation matures for a minimum of four weeks at controlled temperature. Time is the final ingredient — unhurried, patient, irreplaceable.</span>
+            <span class="lang-ar-inline">كل تركيبة تنضج لمدة لا تقل عن أربعة أسابيع في درجة حرارة مضبوطة. الوقت هو المكوّن الأخير — هادئ، صبور، لا يُعوَّض.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journal" aria-labelledby="journal-title">
+    <div class="container">
+      <div class="journal-header">
+        <div>
+          <div class="section-label reveal">
+            <span class="lang-en-inline">02 — Scent Journal</span>
+            <span class="lang-ar-inline">٠٢ — مجلة العطور</span>
+          </div>
+          <h2 class="section-title reveal reveal-delay-1" id="journal-title">
+            <span class="lang-en">Conceptual<br />Fragrance Profiles</span>
+            <span class="lang-ar">بروفايلات عطرية<br />مفاهيمية</span>
+          </h2>
+        </div>
+        <p class="section-sub reveal reveal-delay-2">
+          <span class="lang-en-inline">Four compositions that define the Trend olfactory vocabulary. Study the notes. Then visit us to inhabit them.</span>
+          <span class="lang-ar-inline">أربع تركيبات تحدد المفردات العطرية لتريند. ادرس النوتات. ثم زرنا لتسكن فيها.</span>
+        </p>
+      </div>
+
+      <div class="journal-grid" id="scentGrid">
+        </div>
+    </div>
+  </section>
+
+  <footer id="boutique" aria-label="Boutique and footer">
+    <div class="container">
+      <div class="boutique-grid">
+        <div>
+          <div class="boutique-label reveal">
+            <span class="lang-en-inline">03 — Flagship Boutique</span>
+            <span class="lang-ar-inline">٠٣ — البوتيك الرئيسي</span>
+          </div>
+
+          <h2 class="boutique-headline reveal reveal-delay-1">
+            <span class="lang-en">Find Us<br />in Cairo</span>
+            <span class="lang-ar">ابحث عنا<br />في القاهرة</span>
+          </h2>
+
+          <div class="address-block reveal reveal-delay-2">
+            <div class="address-flag lang-en">English</div>
+            <div class="address-flag lang-ar">عربي</div>
+            <p class="address-text lang-en">
+              Flagship Boutique: Cairo<br/>
+              Hadayek Helwan, Totonji Street<br/>
+              El-Mafarek, Cairo — Egypt
+            </p>
+            <p class="address-text lang-ar">
+              البوتيك الرئيسي: القاهرة<br/>
+              حدائق حلوان، شارع توتونجي<br/>
+              المفارق — القاهرة، مصر
+            </p>
+          </div>
+
+          <div class="hours-block reveal reveal-delay-3">
+            <div class="hours-title">
+              <span class="lang-en-inline">Boutique Hours</span>
+              <span class="lang-ar-inline">مواعيد البوتيك</span>
+            </div>
+            <div class="hours-row">
+              <span class="lang-en-inline">Saturday — Thursday</span>
+              <span class="lang-ar-inline">السبت — الخميس</span>
+              <span class="hours-time">10:00 — 22:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="lang-en-inline">Friday</span>
+              <span class="lang-ar-inline">الجمعة</span>
+              <span class="hours-time">14:00 — 22:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="newsletter-wrap reveal reveal-delay-1">
+            <h3 class="newsletter-headline">
+              <span class="lang-en">The Lab Notes</span>
+              <span class="lang-ar">ملاحظات المختبر</span>
+            </h3>
+            <p class="newsletter-sub">
+              <span class="lang-en-inline">Private dispatches on new compositions, raw material sourcing, and olfactory theory. For the considered few.</span>
+              <span class="lang-ar-inline">إرسالات خاصة حول التركيبات الجديدة ومصادر المواد الخام والنظرية العطرية. لقلة مختارة.</span>
+            </p>
+
+            <div class="newsletter-form" role="form" aria-label="Newsletter subscription">
+              <input
+                type="email"
+                class="newsletter-input"
+                id="emailInput"
+                aria-label="Email address"
+                placeholder="your@email.com"
+              />
+              <button class="newsletter-btn" onclick="handleSubscribe()">
+                <span class="lang-en-inline">Subscribe</span>
+                <span class="lang-ar-inline">اشترك</span>
+              </button>
+            </div>
+            <div id="subscribeMsg" style="font-size:12px; color:var(--sage-light); margin-top:10px; min-height:18px; opacity:0; transition:opacity 0.4s;"></div>
+          </div>
+
+          <div class="social-wrap reveal reveal-delay-2">
+            <div class="social-label">
+              <span class="lang-en-inline">Follow the Craft</span>
+              <span class="lang-ar-inline">تابع الحرفة</span>
+            </div>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="X / Twitter">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Pinterest">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.78 1.27-5.36 1.27-5.36s-.32-.65-.32-1.61c0-1.51.88-2.63 1.97-2.63.93 0 1.38.7 1.38 1.53 0 .94-.6 2.34-.91 3.64-.26 1.08.54 1.96 1.6 1.96 1.92 0 3.39-2.02 3.39-4.93 0-2.58-1.85-4.38-4.49-4.38-3.06 0-4.86 2.3-4.86 4.67 0 .93.36 1.91.8 2.46.09.1.1.2.07.3-.08.33-.27 1.07-.31 1.21-.05.19-.17.23-.39.14-1.47-.68-2.38-2.83-2.38-4.56 0-3.71 2.7-7.12 7.78-7.12 4.08 0 7.26 2.91 7.26 6.79 0 4.05-2.55 7.31-6.1 7.31-1.19 0-2.31-.62-2.69-1.35l-.73 2.73c-.27 1.02-1 2.31-1.48 3.09.56.17 1.15.26 1.76.26 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span class="footer-copy">
+          <span class="lang-en-inline">© 2026 Trend Parfumerie — All rights reserved.</span>
+          <span class="lang-ar-inline">© 2026 تريند للعطور الفاخرة — جميع الحقوق محفوظة.</span>
+        </span>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a href="#">
+            <span class="lang-en-inline">Privacy</span>
+            <span class="lang-ar-inline">الخصوصية</span>
+          </a>
+          <a href="#">
+            <span class="lang-en-inline">Terms</span>
+            <span class="lang-ar-inline">الشروط</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalBox">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/>
+        </svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* ── DATA: Fragrance Profiles ─────────────────────── */
+    const fragrances = [
+      {
+        id: 1,
+        family: { en: 'Woody Aromatic', ar: 'عطري خشبي' },
+        name: { en: 'Sahra Pure', ar: 'صحراء النقاء' },
+        desc: {
+          en: 'A minimalist composition evoking the crystalline silence of desert air at dawn.',
+          ar: 'تركيبة بسيطة تستحضر صمت الهواء الصحراوي الصافي عند الفجر.'
+        },
+        pyramid: {
+          top: { en: ['Pink Pepper', 'Bergamot', 'Desert Iris'], ar: ['فلفل وردي', 'برغموت', 'أيريس صحراوي'] },
+          heart: { en: ['Dry Cedar', 'Clean Musks', 'Vetiver'], ar: ['أرز جاف', 'مسك نقي', 'فيتيفر'] },
+          base: { en: ['White Sandalwood', 'Ambrette', 'Cashmeran'], ar: ['صندل أبيض', 'أمبريت', 'كشميران'] }
+        }
+      },
+      {
+        id: 2,
+        family: { en: 'Floral Oriental', ar: 'فلوري شرقي' },
+        name: { en: 'Ward Taif', ar: 'ورد الطائف' },
+        desc: {
+          en: 'Single-origin Taif rose rendered in its most architecturally pure form — unapologetic and precise.',
+          ar: 'ورد الطائف ذو المصدر الواحد في أنقى أشكاله المعمارية — صريح ودقيق.'
+        },
+        pyramid: {
+          top: { en: ['Taif Rose Absolute', 'Green Leaf', 'Lychee'], ar: ['مطلق ورد الطائف', 'ورق أخضر', 'ليتشي'] },
+          heart: { en: ['Damask Rose', 'Saffron', 'Orris Root'], ar: ['ورد دمشقي', 'زعفران', 'جذر الأيريس'] },
+          base: { en: ['Agarwood', 'White Musk', 'Benzoin'], ar: ['عود', 'مسك أبيض', 'بنزوين'] }
+        }
+      },
+      {
+        id: 3,
+        family: { en: 'Chypre Fougère', ar: 'شيبر فوجير' },
+        name: { en: 'Nil Vert', ar: 'نيل فير' },
+        desc: {
+          en: 'A cold, architectural fougère drawing from Nile wetlands — green, mineral, alive.',
+          ar: 'فوجير بارد ومعماري مستوحى من أراضي النيل الرطبة — أخضر، معدني، حي.'
+        },
+        pyramid: {
+          top: { en: ['Galbanum', 'Petitgrain', 'Neroli'], ar: ['جلبانوم', 'بيتيت جرين', 'نيرولي'] },
+          heart: { en: ['Oakmoss', 'Geranium', 'Clary Sage'], ar: ['طحلب البلوط', 'إبرة الراعي', 'مريمية'] },
+          base: { en: ['Labdanum', 'Vetiver', 'Iso E Super'], ar: ['لابدانوم', 'فيتيفر', 'أيزو إي سوبر'] }
+        }
+      },
+      {
+        id: 4,
+        family: { en: 'Amber Resinous', ar: 'عنبري راتنجي' },
+        name: { en: 'Dhahab Noir', ar: 'ذهب نوار' },
+        desc: {
+          en: 'A deep, slow-burning amber — ancient resin structures layered with clinical exactitude.',
+          ar: 'عنبر عميق وهادئ — هياكل راتنجية قديمة مطبقة بدقة إكلينيكية.'
+        },
+        pyramid: {
+          top: { en: ['Black Cardamom', 'Incense', 'Rum Accord'], ar: ['هيل أسود', 'بخور', 'أكورد رم'] },
+          heart: { en: ['Labdanum Absolute', 'Myrrh', 'Benzoin Resin'], ar: ['مطلق لابدانوم', 'مر', 'راتنج بنزوين'] },
+          base: { en: ['Agarwood', 'Dark Amber', 'Patchouli Heart'], ar: ['عود', 'عنبر داكن', 'قلب الباتشولي'] }
+        }
+      }
+    ];
+
+    /* ── STATE ─────────────────────────────────────────── */
+    let currentLang = 'en';
+
+    /* ── LANGUAGE TOGGLE ───────────────────────────────── */
+    const langToggle = document.getElementById('langToggle');
+    const html = document.documentElement;
+
+    langToggle.addEventListener('click', () => {
+      if (currentLang === 'en') {
+        html.setAttribute('lang', 'ar');
+        html.setAttribute('dir', 'rtl');
+        currentLang = 'ar';
+      } else {
+        html.setAttribute('lang', 'en');
+        html.setAttribute('dir', 'ltr');
+        currentLang = 'en';
+      }
+    });
+
+    /* ── NAVBAR SCROLL ─────────────────────────────────── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ── RENDER SCENT CARDS ────────────────────────────── */
+    const grid = document.getElementById('scentGrid');
+
+    fragrances.forEach((f, i) => {
+      const card = document.createElement('div');
+      card.className = `scent-card reveal reveal-delay-${(i % 4) + 1}`;
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `${f.name.en} — Explore notes`);
+
+      card.innerHTML = `
+        <svg class="scent-bottle-icon" viewBox="0 0 36 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="13" y="2" width="10" height="2" rx="1" fill="currentColor" opacity="0.6"/>
+          <rect x="14" y="4" width="8" height="10" rx="0" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M14 14 L8 20 L28 20 L22 14 Z" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" fill="none"/>
+          <rect x="6" y="20" width="24" height="36" rx="1" stroke="currentColor" stroke-width="0.9"/>
+          <line x1="9" y1="32" x2="27" y2="32" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>
+          <line x1="9" y1="45" x2="27" y2="45" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>
+        </svg>
+
+        <div class="scent-family">
+          <span class="lang-en-inline">${f.family.en}</span>
+          <span class="lang-ar-inline">${f.family.ar}</span>
+        </div>
+
+        <h3 class="scent-name">
+          <span class="lang-en-inline">${f.name.en}</span>
+          <span class="lang-ar-inline">${f.name.ar}</span>
+        </h3>
+
+        <p class="scent-desc">
+          <span class="lang-en-inline">${f.desc.en}</span>
+          <span class="lang-ar-inline">${f.desc.ar}</span>
+        </p>
+
+        <button class="scent-explore" data-id="${f.id}" aria-label="Explore olfactory notes for ${f.name.en}">
+          <span class="lang-en-inline">Explore Olfactory Notes</span>
+          <span class="lang-ar-inline">اكتشف النوتات العطرية</span>
+          <span class="scent-explore-line"></span>
+        </button>
+      `;
+
+      grid.appendChild(card);
+
+      const btn = card.querySelector('.scent-explore');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(f.id);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') openModal(f.id);
+      });
+    });
+
+    /* ── MODAL ─────────────────────────────────────────── */
+    const overlay = document.getElementById('modalOverlay');
+    const modalContent = document.getElementById('modalContent');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal(id) {
+      const f = fragrances.find(x => x.id === id);
+      if (!f) return;
+
+      const makeTags = (arr, arrAr) => {
+        const enTags = arr.map(n => `<span class="note-tag lang-en">${n}</span>`).join('');
+        const arTags = arrAr.map(n => `<span class="note-tag lang-ar">${n}</span>`).join('');
+        return enTags + arTags;
+      };
+
+      modalContent.innerHTML = `
+        <div class="modal-scent-family">
+          <span class="lang-en-inline">${f.family.en}</span>
+          <span class="lang-ar-inline">${f.family.ar}</span>
+        </div>
+
+        <h2 class="modal-title" id="modalTitle">
+          <span class="lang-en-inline">${f.name.en}</span>
+          <span class="lang-ar-inline">${f.name.ar}</span>
+        </h2>
+
+        <p class="modal-subtitle">
+          <span class="lang-en-inline">${f.desc.en}</span>
+          <span class="lang-ar-inline">${f.desc.ar}</span>
+        </p>
+
+        <hr class="modal-divider"/>
+
+        <div class="pyramid-section">
+          <div class="pyramid-label">
+            <span class="lang-en-inline">Top Notes</span>
+            <span class="lang-ar-inline">النوتات الرأسية</span>
+            <span></span>
+          </div>
+          <div class="pyramid-notes">${makeTags(f.pyramid.top.en, f.pyramid.top.ar)}</div>
+        </div>
+
+        <div class="pyramid-section">
+          <div class="pyramid-label">
+            <span class="lang-en-inline">Heart Notes</span>
+            <span class="lang-ar-inline">النوتات القلبية</span>
+            <span></span>
+          </div>
+          <div class="pyramid-notes">${makeTags(f.pyramid.heart.en, f.pyramid.heart.ar)}</div>
+        </div>
+
+        <div class="pyramid-section">
+          <div class="pyramid-label">
+            <span class="lang-en-inline">Base Notes</span>
+            <span class="lang-ar-inline">النوتات القاعدية</span>
+            <span></span>
+          </div>
+          <div class="pyramid-notes">${makeTags(f.pyramid.base.en, f.pyramid.base.ar)}</div>
+        </div>
+      `;
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    /* ── INTERSECTION OBSERVER (REVEAL) ────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── NEWSLETTER ────────────────────────────────────── */
+    function handleSubscribe() {
+      const input = document.getElementById('emailInput');
+      const msg = document.getElementById('subscribeMsg');
+      const val = input.value.trim();
+      if (!val || !/\S+@\\S+\\.\\S+/.test(val)) {
+        msg.textContent = currentLang === 'ar' ? 'يرجى إدخال بريد إلكتروني صالح.' : 'Please enter a valid email address.';
+        msg.style.color = '#b55';
+        msg.style.opacity = '1';
+        return;
+      }
+      msg.textContent = currentLang === 'ar' ? 'شكراً — أنت الآن جزء من المختبر.' : 'Thank you — you are now part of the Lab.';
+      msg.style.color = 'var(--sage-light)';
+      msg.style.opacity = '1';
+      input.value = '';
+      setTimeout(() => { msg.style.opacity = '0'; }, 5000);
+    }
+
+    /* ── INITIAL REVEAL (above fold) ──────────────────── */
+    document.querySelectorAll('.hero .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+  </script>
+</body>
+</html>
